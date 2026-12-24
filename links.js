@@ -5,7 +5,7 @@
 const LINKS = [
   { text: "Wishlist on Steam", icon: "steam", url: "" },
   { text: "Play the prototype", icon: "itch", url: "https://pleshow.itch.io/elderflesh" },
-  { text: "Join the Discord", icon: "discord", url: "https://discord.gg/aNRtKmuX" },
+  { text: "Join the Discord", icon: "discord", url: "https://discord.gg/xN4SmFHkXa" },
   { text: "Subscribe on YouTube", icon: "youtube", url: "https://www.youtube.com/@PleshowSoft" },
   { text: "Follow me on X", icon: "x", url: "https://x.com/PleshowSoft" },
   { text: "Follow me on Bluesky", icon: "bluesky", url: "https://bsky.app/profile/pleshow.bsky.social" },
