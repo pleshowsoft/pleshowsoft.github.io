@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PleshowSoft | Elderflesh</title>
+<meta name="description" content="PleshowSoft is a one-man game studio. Currently in development: Elderflesh: A Twisted Incremental RPG.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="PleshowSoft | Elderflesh: A Twisted Incremental RPG">
+<meta property="og:description" content="A broken body. A mind unbound.">
+<meta property="og:url" content="https://pleshowsoft.github.io/">
+<meta property="og:image" content="https://pleshowsoft.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="studio">PleshowSoft</p>
+  <h1 class="cover"><picture>
+    <source media="(max-width: 760px)" srcset="img/cover-tall.webp" width="740" height="888">
+    <img src="img/cover-wide.webp" width="1224" height="698" alt="Elderflesh: A Twisted Incremental RPG. The Veiled Mother, with white eyes and long flowing hair, reaches over a broken body on a stone altar.">
+  </picture></h1>
+  <p class="tagline">A broken body. A mind unbound.</p>
+  <nav id="main" aria-label="Elderflesh"></nav>
+  <nav id="social" aria-label="Follow and contact"></nav>
+  <noscript><nav id="fallback"><a href="https://pleshow.itch.io/elderflesh">Elderflesh on itch.io</a></nav></noscript>
+</main>
+<footer>
+  <p>Independent one-man game studio creating dark, atmospheric, systems-driven games.</p>
+  <p>© PleshowSoft</p>
+</footer>
+<script src="icons.js"></script>
+<script src="links.js"></script>
+<script>
+const preview = new URLSearchParams(location.search).has("preview");
+for (const [group, links] of Object.entries(LINKS)) {
+  const nav = document.getElementById(group);
+  for (const { text, url, icon } of links) {
+    if (!url && !preview) continue;
+    const a = document.createElement("a");
+    if (icon) a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[icon]}"/></svg>`;
+    a.append(text);
+    if (url) a.href = url; else a.className = "missing";
+    nav.append(a);
+  }
+  nav.hidden = !nav.children.length;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+@font-face { font-family: "Cinzel"; src: url("fonts/Cinzel-SemiBold.ttf"); font-display: swap; }
+@font-face { font-family: "Alegreya"; font-style: italic; src: url("fonts/Alegreya-Italic.ttf"); font-display: swap; }
+
+:root { --bone: #dfc3a9; --faded: #a58d7b; --crimson: #b23a32; --deep: #7c1a15; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #000; color: var(--bone); font: 1rem/1.45 "Cinzel", Georgia, serif; text-align: center; overflow-x: hidden; }
+main { flex: 1; padding-bottom: 2rem; }
+main > :not(.cover) { width: min(100% - 2.5rem, 44rem); margin-inline: auto; }
+
+.studio { padding: 1.25rem 0 .5rem; font-size: 1.1rem; letter-spacing: .08em; }
+
+/* The Steam capsules. Their dot shading only stays clean at its own size, so
+   the wide one is never scaled down: a small window crops it instead, from the
+   sides and from below, so that the links are still seen. */
+.cover img { display: block; width: 100%; height: clamp(30rem, 100vh - 15rem, 698px); object-fit: none; object-position: 50% 0; -webkit-mask: linear-gradient(#000 calc(100% - 1.25rem), transparent); mask: linear-gradient(#000 calc(100% - 1.25rem), transparent); }
+@media (max-width: 760px) { .cover img { height: auto; object-fit: cover; } }
+.tagline { font: italic 1.25rem/1.4 "Alegreya", Georgia, serif; }
+
+nav a { display: inline-flex; align-items: center; justify-content: center; gap: .6em; color: var(--bone); text-decoration: none; }
+nav svg { width: 1.2em; height: 1.2em; flex: none; fill: currentColor; }
+#main, #fallback { display: grid; gap: .75rem; width: min(100% - 2.5rem, 24rem) !important; margin-top: 1.5rem !important; }
+#main a, #fallback a { padding: .8rem 1rem; border: 1px solid #6b574a; font-size: 1.05rem; transition: background .15s, border-color .15s; }
+#main a:hover { border-color: var(--bone); background: #1a1210; }
+#main a:first-child { padding: 1rem; background: var(--deep); border-color: var(--crimson); color: #fff3e6; font-size: 1.25rem; }
+#main a:first-child:hover { background: #982720; }
+#social { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-top: 1.5rem; }
+#social a { padding: .5rem .1rem; text-decoration: underline; text-decoration-color: #6b574a; text-underline-offset: .3em; }
+#social a:hover { text-decoration-color: var(--crimson); }
+nav[hidden] { display: none !important; }
+a:focus-visible { outline: 2px solid #fff3e6; outline-offset: 3px; }
+a.missing { opacity: .45; }
+
+footer { padding: 1.5rem 1.25rem 2rem; color: var(--faded); font: italic 1rem/1.5 "Alegreya", Georgia, serif; }
+
+@media (prefers-reduced-motion: reduce) { nav a { transition: none; } }
