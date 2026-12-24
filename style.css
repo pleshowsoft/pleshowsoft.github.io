@@ -23,10 +23,6 @@ nav svg { width: 1.2em; height: 1.2em; flex: none; fill: currentColor; }
 #main a:hover { border-color: var(--bone); background: #1a1210; }
 #main a:first-child { padding: 1rem; background: var(--deep); border-color: var(--crimson); color: #fff3e6; font-size: 1.25rem; }
 #main a:first-child:hover { background: #982720; }
-#social { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin-top: 1.5rem; }
-#social a { padding: .5rem .1rem; text-decoration: underline; text-decoration-color: #6b574a; text-underline-offset: .3em; }
-#social a:hover { text-decoration-color: var(--crimson); }
-nav[hidden] { display: none !important; }
 a:focus-visible { outline: 2px solid #fff3e6; outline-offset: 3px; }
 a.missing { opacity: .45; }
 
